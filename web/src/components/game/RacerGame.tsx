@@ -52,7 +52,8 @@ export function RacerGame() {
     lane: 1,
     seconds: 0,
     level: 1 as 1 | 2,
-    progress: { level2Unlocked: false } as GameProgress,
+    progress: loadProgress() as GameProgress,
+    chromatic: false,
   });
 
   const syncUi = useCallback(() => {
@@ -63,11 +64,8 @@ export function RacerGame() {
       level: levelRef.current,
       seconds: tickRef.current,
       progress: loadProgress(),
+      chromatic: performance.now() < chromaUntilRef.current,
     }));
-  }, []);
-
-  useEffect(() => {
-    setUi((s) => ({ ...s, progress: loadProgress() }));
   }, []);
 
   const startRun = useCallback(
@@ -380,7 +378,7 @@ export function RacerGame() {
 
   const progress = ui.progress;
   const canPlay2 = progress.level2Unlocked;
-  const hudChromatic = performance.now() < chromaUntilRef.current;
+  const hudChromatic = ui.chromatic;
 
   return (
     <div className="relative flex min-h-[calc(100dvh-8rem)] flex-1 flex-col">
