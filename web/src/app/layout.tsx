@@ -10,7 +10,7 @@ const orbitron = Orbitron({
 });
 
 const baseAppId =
-  process.env.NEXT_PUBLIC_BASE_APP_ID?.trim() || "your-base-app-id";
+  process.env.NEXT_PUBLIC_BASE_APP_ID?.trim() || "69f993eb42a05e8fbed052d3";
 
 export const metadata: Metadata = {
   title: "Simple AI Racer",
