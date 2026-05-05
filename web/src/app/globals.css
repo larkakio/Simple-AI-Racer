@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #03040a;
+  --foreground: #e8f7ff;
+  --neon-cyan: #00f5ff;
+  --neon-magenta: #ff2ee6;
+  --neon-lime: #c8ff3d;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body {
+  color: var(--foreground);
+  background: radial-gradient(120% 80% at 50% -10%, #1a0a2e 0%, var(--background) 55%);
+  font-family: system-ui, sans-serif;
+}
+
+@layer utilities {
+  .neon-surface {
+    background: linear-gradient(
+      145deg,
+      rgba(0, 255, 255, 0.06) 0%,
+      rgba(0, 0, 0, 0.65) 40%,
+      rgba(255, 0, 200, 0.05) 100%
+    );
+  }
+
+  .chromatic-drift {
+    animation: chroma 0.35s ease-out;
+    text-shadow:
+      2px 0 #ff00aa,
+      -2px 0 #00fff7;
+  }
+
+  @keyframes chroma {
+    0% {
+      text-shadow:
+        4px 0 #ff00aa,
+        -4px 0 #00fff7;
+      filter: saturate(1.4);
+    }
+    100% {
+      text-shadow: none;
+      filter: saturate(1);
+    }
+  }
+
+  @keyframes neon-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 12px rgba(0, 245, 255, 0.25);
+    }
+    50% {
+      box-shadow: 0 0 28px rgba(255, 46, 230, 0.35);
+    }
+  }
+
+  .neon-pulse-slow {
+    animation: neon-pulse 4s ease-in-out infinite;
+  }
+}
